@@ -4,7 +4,7 @@ How I noticed that one of our two brands had gone missing from the ad dashboards
 
 This is a case study from my traineeship at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
 
-> **What's real and what's simulated.** The story, the screenshots and the numbers in them are real, shared with the company's permission and with names, IDs and internal code blurred. The Python in this repo is a simulation I wrote afterwards on made-up brands. None of the company's code or data is here, and that's on purpose.
+> **What's from work and what's simulated.** The story and the screenshots come from my work, with names, IDs and internal code blurred. The Python in this repo is a simulation I wrote afterwards on made-up brands. None of the company's code or data files are here, and that's on purpose.
 
 ## What I noticed
 
