@@ -1,10 +1,10 @@
 # The brand that wasn't there
 
-How I noticed that one of our two brands had gone missing from the ad dashboards, proved it without any backend access, and kept pushing until it was fixed.
+One of our two brands had gone missing from the ad dashboards. I had no backend access, so I had to prove it from the outside, and then keep at it until it got fixed.
 
-This is a case study from my traineeship at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
+This happened during my traineeship at a home-textile company that sells on Amazon. Company and brand names are left out on purpose.
 
-> **What's from work and what's simulated.** The story and the screenshots come from my work, with names, IDs and internal code blurred. The Python in this repo is a simulation I wrote afterwards on made-up brands. None of the company's code or data files are here, and that's on purpose.
+> **What's from work and what's simulated.** The story and the screenshots come from my work, with names, IDs and internal code blurred. The Python in this repo is a simulation I wrote afterwards on made-up brands. None of the company's code or data files are here.
 
 ## What I noticed
 
@@ -16,13 +16,13 @@ Brand A was definitely running ads, and its daily PPC report in the ERP looked n
 
 ## The awkward part
 
-I was about two months into the job. I was the new trainee, I had no access to the backend that builds those screens every night, and the first answer I got was that the data couldn't be wrong.
+I was about two months into the job. New trainee, no access to the backend that builds those screens every night, and at first it was hard to believe the data could be wrong.
 
-Which is fair. "The new guy thinks the dashboard is broken" is not evidence. So I went and got some.
+Which is fair. "The new guy thinks the dashboard is broken" isn't evidence. So I went and got some.
 
 ## Proving it from the outside
 
-Those four screens read from four caches that a nightly job rebuilds. I couldn't see the job, but my browser could see what the job had produced. So I ran a short, read-only script in the browser console that asked each cache two things: when were you built, and what do you hold for each brand?
+Those four screens read from four caches that a nightly job rebuilds. I couldn't see the job itself. But my browser could see what it had produced. So I ran a short, read-only script in the browser console that asked each cache two things: when were you built, and what do you hold for each brand?
 
 ![Browser console output: Brand A missing from all four caches](console-proof.png)
 <sub>5 November 2026. The script body, a document ID and company and brand names are blurred because they show internal details.</sub>
@@ -43,35 +43,35 @@ Four things stood out:
 3. The job said "done" and was waiting on zero reports. As far as it knew, the night had gone fine.
 4. The only error on record was a Google Sheets timeout from hours earlier. Nothing mentioned Brand A at all.
 
-So the job had lost an entire brand and didn't know it. My reading was that Amazon had refused or failed Brand A's report requests, and the job had skipped them and carried on.
+So the job had lost a whole brand and had no idea. My best guess was that Amazon had refused or failed Brand A's report requests and the job just skipped them and carried on.
 
 ## Handing it over
 
-I couldn't fix it myself, so I tried to make it as easy as possible for the people who could.
+I couldn't fix it myself. What I could do was make it easy for the people who could.
 
 ![The message I sent to the backend owner](teams-message.png)
 <sub>Names blurred.</sub>
 
-The message said what was broken and what wasn't, what the PPC team was seeing because of it, and three asks:
+I wrote down what was broken, what wasn't, and what the PPC team was seeing because of it. Then three asks:
 
 1. **Find the cause.** I attached a read-only probe they could run to see whether Amazon had refused or failed Brand A's four reports, and why.
 2. **Refill today's data** so the team wasn't working half-blind.
 3. **Stop it from happening quietly again**, with four changes to the nightly job: retry when Amazon throttles or errors, ask once more for a report that failed, keep last night's data for a brand that still doesn't arrive instead of writing the cache without it, and record what happened to each brand's report rather than only the last error.
 
-That message didn't get a reply. I was new, it was long, and it said that a system people trusted was wrong. So I walked over and explained it in person. Then I explained it to the next person. I kept at it until it was picked up and fixed.
+It was a long message, and long messages are easy to miss on a busy day. So I walked over and explained it in person, then explained it again to the next person, and kept following up until it was picked up and fixed.
 
 ## Where it ended up
 
 Brand A's data is back on all four screens. The [n-gram triage](https://github.com/vishesh-techy/amazon-ppc-ngram-triage) in my other case study runs on both brands, which it couldn't have done a few weeks earlier.
 
-One honest gap: I had no backend access during any of this, so I can't show you the fix itself. What I can show is the evidence I gathered and exactly what I asked for.
+One gap though: I never had backend access, so I can't show you the fix itself. Only the evidence I gathered and exactly what I asked for.
 
 ## What I took from it
 
-- A screen that loads is not the same as data that is complete. Count rows per brand, not just per page.
-- A job that fails loudly gets fixed in a day. A job that fails quietly can run for a long time.
+- Just because a screen loads doesn't mean the data is all there. Count rows per brand, not just per page.
+- Loud failures get fixed fast. Quiet ones can run for a long time.
 - Evidence travels further than opinion, especially when you're the newest person in the room.
-- Raising an issue isn't finished when you press send. It's finished when someone has actually heard it.
+- Pressing send isn't the end of raising an issue. Somebody has to actually hear it.
 
 ## The simulation
 
