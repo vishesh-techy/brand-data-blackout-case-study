@@ -69,8 +69,8 @@ One gap though: I never had backend access, so I can't show you the fix itself. 
 ## What I took from it
 
 - Just because a screen loads doesn't mean the data is all there. Count rows per brand, not just per page.
-- Loud failures get fixed fast. Quiet ones can run for a long time.
-- Evidence travels further than opinion, especially when you're the newest person in the room.
+- Loud failures get fixed fast, quiet ones can keep running for a long time.
+- Evidence goes a lot further than opinion, especially when you're the newest person in the room.
 - Pressing send isn't the end of raising an issue. Somebody has to actually hear it.
 
 ## The simulation
